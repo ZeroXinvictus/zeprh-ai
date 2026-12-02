@@ -13,6 +13,7 @@ import type { Sink } from './core/sink.js';
 import { runSetup } from './core/setup.js';
 import { RunState } from './core/state.js';
 import { buildSystem, loadInstructions, type Instruction } from './core/system.js';
+import { renderCommand, loadCommands, commandIndexText } from './core/markdown-commands.js';
 import { skillIndex } from './core/skills.js';
 import { PRESETS, contextWindowFor, createProvider, isConfigured, type Resolved } from './providers/index.js';
 import { coreTools } from './tools/index.js';

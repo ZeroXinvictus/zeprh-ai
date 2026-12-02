@@ -7,6 +7,7 @@ import { MODES } from './core/permissions.js';
 import { listSessions, loadSession } from './core/session.js';
 import { runShell } from './core/shell.js';
 import { loadSkills } from './core/skills.js';
+import { loadCommands, renderCommand } from './core/markdown-commands.js';
 import { PRESETS } from './providers/index.js';
 import type { Mode } from './types.js';
 import { choose, editor } from './ui/editor.js';
@@ -189,6 +190,37 @@ export const COMMANDS: Command[] = [
  },
  },
   {
+ name: 'command',
+ hint: 'run a custom agent command defined in .zeprh/commands/*.md',
+ async run(app, args) {
+ const name = args.trim().split(/\s+/)[0];
+ if (!name) {
+ const cmds = loadCommands(app.state.cwd);
+ if (cmds.length === 0) return app.ui.notice('no custom commands. add .zeprh/commands/<name>.md', 'warn');
+ app.ui.lines(['', ...cmds.map((cmd) => ` ${c.bone(cmd.name.padEnd(20))}${c.ash(cmd.description)}`), '']);
+ return;
+ }
+ const rest = args.trim().slice(name.length).trim();
+ try {
+ const rendered = await renderCommand(name, rest, app.state);
+ if (rendered.model) app.ui.notice(`model override: ${rendered.model}`, 'info');
+ app.session.messages.push({ role: 'user', content: [{ type: 'text', text: rendered.prompt }] });
+ await app.turn('');
+ } catch (e) {
+ app.ui.notice((e as Error).message, 'error');
+ }
+ },
+ }, {
+ name: 'commands',
+ hint: 'list all agent commands (built-in + markdown)',
+ async run(app) {
+ const cmds = loadCommands(app.state.cwd);
+ if (cmds.length === 0) return app.ui.lines(['', ` ${c.ash('no custom commands')}`]);
+ app.ui.lines(['', ...cmds.map((cmd) => ` ${c.bone(cmd.name.padEnd(20))}${c.ash(cmd.description)} ${c.faint('(' + cmd.source.replace(app.state.cwd, '.') + ')')}`), '']);
+ },
+ },
+
+{
     name: 'mcp',
     hint: 'MCP server status',
     async run(app) {

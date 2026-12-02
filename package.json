@@ -1,6 +1,6 @@
 {
   "name": "zeprh-ai",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Zeprh, an agentic coding terminal with its own interface, multi-provider models, MCP and sub-agents",
   "type": "module",
   "bin": {
@@ -9,7 +9,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    ".zeprh"
   ],
   "engines": {
     "node": ">=20"
