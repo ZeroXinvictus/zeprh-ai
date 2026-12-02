@@ -98,7 +98,7 @@ Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh 
 
 ## Yang bisa dilakukan agen
 
-- Tool (20): `read`, `edit` (pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diff` (bandingkan dua file atau dua state git), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch` (HTML→teks/markdown), `websearch` (9 mesin: web, youtube, spotify, tiktok, pinterest, dll), `ocr` (teks dari gambar/screenshot), `browser` (baca halaman lewat gethtml apixzz), `plan` (strategi multi-langkah yang persisten), `skill`, `todo`, `ask`, `task`.
+- Tool (17): `read`, `edit` (pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diff` (bandingkan dua file atau dua state git), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch` (HTML→teks/markdown), `plan` (strategi multi-langkah yang persisten), `skill`, `todo`, `ask`, `task`.
 - Pemanggilan tool yang saling bebas berjalan paralel.
 - `task` menjalankan sub-agen dengan konteks sendiri. Sub-agen `explore` bersifat baca-saja dan beberapa bisa jalan bersamaan.
 - Konteks dikompresi otomatis saat mendekati 80 persen jendela model, atau manual lewat `/compact`.
@@ -106,7 +106,7 @@ Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh 
 - Sesi tersimpan otomatis dan bisa dilanjutkan.
 - Instruksi proyek dibaca dari `ZEPRH.md`, `AGENTS.md`, atau `CLAUDE.md` di folder kerja dan folder induknya, ditambah `~/.zeprh/ZEPRH.md` untuk preferensi global. `/init` meminta agen menulis `ZEPRH.md` untuk proyekmu.
 - Skill: bundle kemampuan yang auto-discover dari `.zeprh/skills/` (proyek) dan `~/.zeprh/skills/` (global). Tiap skill satu folder berisi `SKILL.md` (atau file `.md`). Ringkasan skill di-inject ke system prompt; agen memuat isi lengkapnya lewat tool `skill <nama>`. `/skills` melihat daftar, `/skills <nama>` membuka isinya.
-- Event per-giliran: setiap putaran model menampilkan `in N · out N` (token input/output) dan penghitung `turn N`. Tool menampilkan baris meta `status · latensi · ukuran` untuk `webfetch`, `websearch`, `ocr`, `bash`.
+- Event per-giliran: setiap putaran model menampilkan `in N · out N` (token input/output) dan penghitung `turn N`. Tool menampilkan baris meta `status · latensi · ukuran` untuk `webfetch` dan `bash`.
 
 ## Skala UI
 
@@ -129,10 +129,6 @@ zeprh mcp remove files
 
 Server stdio dan HTTP didukung. Tool-nya muncul sebagai `mcp__<server>__<tool>` dan selalu meminta persetujuan di mode `ask`. Server MCP hanya dibaca dari config pengguna, tidak pernah dari folder proyek.
 
-## Tool web dan OCR
-
-Zeprh membawa `websearch` (9 mesin lewat apixzz: web, youtube, spotify, tiktok, pinterest, apple-music, capcut, lyrics, sticker), `webfetch` (HTML → teks/markdown), `browser` (baca halaman lewat endpoint `gethtml` apixzz), dan `ocr` (teks dari gambar/screenshot). Semuanya berjalan lewat `apixzz.my-website.eu.cc` dan tidak butuh key. Untuk mengganti host tanpa build ulang, set `ZEPRH_APILX_BASE` (default `https://apixzz.my-website.eu.cc/api/v1`).
-
 ## Setup cepat (endpoint kustom)
 
 Zeprh bisa memakai endpoint OpenAI-compatibel apa pun. Set:
@@ -144,7 +140,7 @@ export ZEPRH_API_KEY="key-mu"   # opsional bila endpoint tidak butuh key
 zeprh
 ```
 
-Atau lewat `zeprh setup` / `config.json`. Endpoint `apixzz.my-website.eu.cc` sendiri sudah didukung sebagai provider OpenAI-compatibel bila mau dipakai buat chat.
+Atau lewat `zeprh setup` / `config.json`.
 
 ## Struktur kode
 
