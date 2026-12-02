@@ -104,6 +104,7 @@ export const c = {
   clay: fg(palette.clay),
   ash: fg(palette.ash),
   faint: fg(palette.faint),
+ dim: painter(level ? '\x1b[2m' : '', '\x1b[22m'),
   bone: fg(palette.bone),
   moss: fg(palette.moss),
   rust: fg(palette.rust),

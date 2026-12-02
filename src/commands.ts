@@ -52,7 +52,7 @@ export const COMMANDS: Command[] = [
         ['esc', 'interrupt the agent, or clear the input'],
         ['@path', 'attach a file or folder to your message'],
         ['!command', 'run a shell command yourself'],
-        ['ctrl+c ctrl+c', 'quit'],
+        ['ctrl+c', 'clear the input, or quit when empty'],
       ];
       for (const [k, v] of keys) rows.push(`   ${c.glow(k.padEnd(14))}${c.ash(v)}`);
       app.ui.lines(rows);

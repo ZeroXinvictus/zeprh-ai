@@ -350,6 +350,13 @@ async function main(): Promise<void> {
     app.shutdown();
     process.exit(143);
   });
+process.on('SIGINT', () => {
+  if (app.exitRequested) return;
+  app.exitRequested = true;
+  app.shutdown();
+  restoreTerminal();
+  process.exit(0);
+});
   process.on('uncaughtException', (e) => {
     restoreTerminal();
     process.stderr.write(`\n${c.rust('fatal')} ${e.stack ?? e.message}\n`);

@@ -101,15 +101,15 @@ export class Editor {
         let top = 0;
         if (o.rule) {
           const r = o.rule();
-          const left = ` ${c.faint('──')} ${r.left} `;
-          const right = ` ${r.right} ${c.faint('──')}`;
+          const left = ` ${c.dim(r.left)} `;
+          const right = ` ${r.right}`;
           const fill = Math.max(2, Math.min(cols - 2, 100) - visibleWidth(left) - visibleWidth(right));
-          lines.push(left + c.faint('─'.repeat(fill)) + right);
+          lines.push(left + c.dim('─'.repeat(fill)) + right);
           top = 1;
         }
         rows.forEach((r, i) => {
           const lead = i === 0 ? ` ${c.ember(c.bold(glyph))} ` : '   ';
-          if (i === 0 && chars.length === 0 && o.placeholder) lines.push(lead + c.faint(o.placeholder));
+          if (i === 0 && chars.length === 0 && o.placeholder) lines.push(lead + c.dim(o.placeholder));
           else lines.push(lead + c.bone(r));
         });
         const m = matches();
@@ -175,19 +175,17 @@ export class Editor {
         const m = matches();
         if (k.ctrl && k.name.length === 1) {
           switch (k.name) {
-            case 'c':
-              if (chars.length) {
-                chars = [];
-                cur = 0;
-              } else if (exitArmed) {
-                finish(null);
-                return;
-              } else {
-                exitArmed = true;
-                flashHint('press ctrl-c again to exit');
-                return;
-              }
-              break;
+ case 'c':
+  if (chars.length) {
+   chars = [];
+   cur = 0;
+   exitArmed = false;
+   flashHint('input cleared · ctrl-c again to quit');
+   draw();
+   return;
+  }
+  process.kill(process.pid, 'SIGINT');
+  return;
             case 'd':
               if (chars.length === 0) {
                 finish(null);

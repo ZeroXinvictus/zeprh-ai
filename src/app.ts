@@ -198,7 +198,7 @@ export class App {
   async withRun<T>(fn: (signal: AbortSignal) => Promise<T>): Promise<T | undefined> {
     const ac = new AbortController();
     const keys: KeyHandler = (k) => {
-      if (k.name === 'escape' || (k.ctrl && k.name === 'c')) ac.abort();
+      if (k.name === 'escape') ac.abort();
       else if (k.name === 'char' && k.ch && !k.ctrl && !k.alt) input.typeahead += k.ch;
       else if (k.name === 'paste') input.typeahead += k.paste ?? '';
     };
@@ -298,10 +298,10 @@ export class App {
   }
 
   private footerText(): string {
- const parts = [meter(this.ctxTokens(), this.window, 8), c.ash(this.resolved.model)];
- if (this.branch) parts.push(c.ash(this.branch));
- parts.push(c.faint('shift+tab mode'));
-    return parts.join(c.faint('  ·  '));
+const parts = [meter(this.ctxTokens(), this.window, 8), c.faint(this.resolved.model)];
+if (this.branch) parts.push(c.dim(this.branch));
+parts.push(c.dim('shift+tab mode'));
+return parts.join(c.dim(' · '));
   }
 
   async repl(firstPrompt?: string): Promise<void> {
@@ -331,7 +331,7 @@ export class App {
         commands: COMMANDS.filter((x) => !x.hidden).map((x) => ({ name: x.name, hint: x.hint })),
         placeholder: 'describe a task, or / for commands',
         rule: () => ({
-          left: `${c.bold(c.ember('zeprh'))} ${c.faint(path.basename(this.state.cwd) || this.state.cwd)}`,
+          left: `${c.ember(c.bold('zeprh'))} ${c.dim(path.basename(this.state.cwd) || this.state.cwd)}`,
           right: modeChip(this.perms.mode),
           tone: [0, 0, 0],
         }),

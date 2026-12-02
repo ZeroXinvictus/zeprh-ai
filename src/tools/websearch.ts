@@ -54,7 +54,7 @@ async function searchBing(query: string, count: number, signal: AbortSignal): Pr
     }
     href = decodeHtml(href);
     const pm = block.match(/<p[^>]*>([\s\S]*?)<\/p>/i);
-    const snippet = pm?.[1]?.replace(/<[^>]+>/g, '').trim() ?? '';
+    const snippet = decodeHtml(pm?.[1]?.replace(/<[^>]+>/g, '').trim() ?? '');
     if (!href || href.includes('bing.com')) continue;
     hits.push({ title, url: href, snippet });
   }

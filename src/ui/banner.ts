@@ -1,26 +1,33 @@
-import { c, palette } from './theme.js';
+import { c } from './theme.js';
+import { modeChip } from './editor.js';
 import { homeRel } from '../util.js';
 
 export interface BannerInfo {
- version: string;
- provider: string;
- model: string;
- cwd: string;
- mode: string;
- session: string;
- resumed: boolean;
- mcp: string;
- branch: string;
+  version: string;
+  provider: string;
+  model: string;
+  cwd: string;
+  mode: string;
+  session: string;
+  resumed: boolean;
+  mcp: string;
+  branch: string;
 }
 
 export function banner(info: BannerInfo): string[] {
- const lines: string[] = [];
- const head = c.bold('zeprh') + c.ash(` v${info.version}`) + `  ` + c.faint(`${info.model} · ${info.provider}` + (info.branch ? ` · ${info.branch}` : ''));
- lines.push(head);
- const meta = [`mode ${info.mode}`, info.resumed ? `resumed ${info.session}` : `session ${info.session}`];
- if (info.mcp) meta.push(info.mcp);
- lines.push(c.faint(`${homeRel(info.cwd)}  ·  ${meta.join(' · ')}`));
- lines.push(c.faint('type a task · / commands · shift+tab mode · esc interrupt'));
- lines.push('');
- return lines;
+  const lines: string[] = [];
+  lines.push(c.ember(c.bold('zeprh')) + c.dim(` v${info.version}`));
+  lines.push(c.faint(info.provider) + c.dim(' ') + c.bone(info.model) + (info.branch ? c.dim(`  ${info.branch}`) : ''));
+  lines.push('');
+  lines.push(
+    modeChip(info.mode) +
+      c.dim(' ') +
+      c.faint(homeRel(info.cwd)) +
+      c.dim(info.resumed ? ` · resumed ${info.session}` : ` · ${info.session}`),
+  );
+  if (info.mcp) lines.push(c.dim('mcp  ' + info.mcp));
+  lines.push('');
+  lines.push(c.dim('type a task  ·  / for commands  ·  shift+tab mode  ·  esc interrupt'));
+  lines.push('');
+  return lines;
 }
