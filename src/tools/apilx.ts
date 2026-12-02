@@ -3,8 +3,8 @@ import { anySignal, plural } from '../util.js';
 import { ToolError, clipMiddle, optNum, reqStr } from './util.js';
 import type { Tool } from './types.js';
 
-const APILX = 'apixzz.my-website.eu.cc';
-const APILX_BASE = 'https://apixzz.my-website.eu.cc/api/v1';
+const APILX_DEFAULT = 'https://apixzz.my-website.eu.cc/api/v1';
+const APILX_BASE = process.env.ZEPRH_APILX_BASE || APILX_DEFAULT;
 const SEARCH_BASE = `${APILX_BASE}/search/google-bing`;
 const OCR_BASE = `${APILX_BASE}/tools/ocr`;
 

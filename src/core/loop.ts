@@ -232,6 +232,14 @@ export async function runLoop(env: LoopEnv): Promise<LoopResult> {
       if (result.stop === 'length') env.sink.notice('the reply was cut off by the output limit; say "continue" to resume', 'warn');
       break;
     }
+ if (result.stop === 'length') {
+ for (const u of uses) {
+ const note = `this tool call was cut off by the output limit before its arguments finished. Do not retry it as-is. Send the same call again, and if it is large, split it into smaller calls.`;
+ env.sink.tool({ call: u, label: u.name, kind: 'meta', detail: '', summary: 'truncated by output limit', isError: true, ms: 0 });
+ env.messages.push({ role: 'user', content: [{ type: 'tool_result', toolUseId: u.id, content: note, isError: true }] });
+ }
+ break;
+ }
     calls += uses.length;
     const results = await runTools(env, uses);
     env.messages.push({ role: 'user', content: results });
