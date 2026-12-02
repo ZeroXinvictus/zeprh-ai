@@ -131,7 +131,20 @@ Server stdio dan HTTP didukung. Tool-nya muncul sebagai `mcp__<server>__<tool>` 
 
 ## Tool web dan OCR
 
-Zeprh membawa tool `websearch` (mesin Bing/Google) dan `ocr` (mengambil teks dari gambar atau screenshot) yang berjalan lewat endpoint `apixzz.my-website.eu.cc`. Keduanya tidak butuh key. Untuk mengganti host, ubah konstanta `APILX_BASE` di `src/tools/apilx.ts`.
+Zeprh membawa tool `websearch` (mesin Bing/Google) dan `ocr` (mengambil teks dari gambar atau screenshot) yang berjalan lewat endpoint `apixzz.my-website.eu.cc`. Keduanya tidak butuh key. Untuk mengganti host tanpa build ulang, set `ZEPRH_APILX_BASE` (default `https://apixzz.my-website.eu.cc/api/v1`).
+
+## Setup cepat (endpoint kustom)
+
+Zeprh bisa memakai endpoint OpenAI-compatibel apa pun. Set:
+
+```bash
+export ZEPRH_BASE_URL="https://endpoint-mu/v1"
+export ZEPRH_MODEL="nama-model-mu"
+export ZEPRH_API_KEY="key-mu"   # opsional bila endpoint tidak butuh key
+zeprh
+```
+
+Atau lewat `zeprh setup` / `config.json`. Endpoint `apixzz.my-website.eu.cc` sendiri sudah didukung sebagai provider OpenAI-compatibel bila mau dipakai buat chat.
 
 ## Struktur kode
 
