@@ -98,7 +98,7 @@ Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh 
 
 ## Yang bisa dilakukan agen
 
-- Tool: `read`, `edit` (dengan pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch`, `websearch` (Bing dan Google), `ocr` (teks dari gambar/screenshot), `todo`, `ask`, `task`.
+- Tool (20): `read`, `edit` (pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diff` (bandingkan dua file atau dua state git), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch` (HTML→teks/markdown), `websearch` (9 mesin: web, youtube, spotify, tiktok, pinterest, dll), `ocr` (teks dari gambar/screenshot), `browser` (baca halaman lewat gethtml apixzz), `plan` (strategi multi-langkah yang persisten), `skill`, `todo`, `ask`, `task`.
 - Pemanggilan tool yang saling bebas berjalan paralel.
 - `task` menjalankan sub-agen dengan konteks sendiri. Sub-agen `explore` bersifat baca-saja dan beberapa bisa jalan bersamaan.
 - Konteks dikompresi otomatis saat mendekati 80 persen jendela model, atau manual lewat `/compact`.
@@ -131,7 +131,7 @@ Server stdio dan HTTP didukung. Tool-nya muncul sebagai `mcp__<server>__<tool>` 
 
 ## Tool web dan OCR
 
-Zeprh membawa tool `websearch` (mesin Bing/Google) dan `ocr` (mengambil teks dari gambar atau screenshot) yang berjalan lewat endpoint `apixzz.my-website.eu.cc`. Keduanya tidak butuh key. Untuk mengganti host tanpa build ulang, set `ZEPRH_APILX_BASE` (default `https://apixzz.my-website.eu.cc/api/v1`).
+Zeprh membawa `websearch` (9 mesin lewat apixzz: web, youtube, spotify, tiktok, pinterest, apple-music, capcut, lyrics, sticker), `webfetch` (HTML → teks/markdown), `browser` (baca halaman lewat endpoint `gethtml` apixzz), dan `ocr` (teks dari gambar/screenshot). Semuanya berjalan lewat `apixzz.my-website.eu.cc` dan tidak butuh key. Untuk mengganti host tanpa build ulang, set `ZEPRH_APILX_BASE` (default `https://apixzz.my-website.eu.cc/api/v1`).
 
 ## Setup cepat (endpoint kustom)
 

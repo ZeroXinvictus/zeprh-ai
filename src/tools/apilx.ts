@@ -13,8 +13,6 @@ spotify: 'search/spotify',
 tiktok: 'search/tiktok',
 pinterest: 'search/pinterest',
 apple_music: 'search/apple-music',
-capcut: 'search/capcut',
-lyrics: 'search/lyrictiktok',
 sticker: 'search/stickerpack',
 };
 
@@ -95,7 +93,7 @@ properties: {
 query: { type: 'string', description: 'Search query' },
 engine: {
 type: 'string',
-enum: ['web', 'youtube', 'spotify', 'tiktok', 'pinterest', 'apple_music', 'capcut', 'lyrics', 'sticker'],
+enum: ['web', 'youtube', 'spotify', 'tiktok', 'pinterest', 'apple_music', 'sticker'],
 description: 'Search engine/platform (default web)',
 },
 count: { type: 'integer', description: 'Maximum results (default 10, capped at 10)' },
