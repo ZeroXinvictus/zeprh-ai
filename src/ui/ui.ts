@@ -1,6 +1,6 @@
 import type { ConfirmRequest, Sink, ToolEvent, Verdict } from '../core/sink.js';
 import type { Todo, Usage } from '../types.js';
-import { fmtDuration, fmtTokens, truncateAnsi, visibleWidth, wrapAnsi } from '../util.js';
+import { fmtDuration, fmtTokens, oneLine, truncateAnsi, visibleWidth, wrapAnsi } from '../util.js';
 import { choose, editor } from './editor.js';
 import { input, type KeyHandler } from './keys.js';
 import { MarkdownStream } from './markdown.js';
@@ -104,45 +104,30 @@ export class UI implements Sink {
     return run;
   }
 
-  confirm(req: ConfirmRequest): Promise<Verdict> {
-    return this.exclusive(async () => {
-      screen.spinner.stop();
-      const cols = Math.min(screen.cols, 104);
-      const detail: string[] = [];
-      let title: string;
-      if (req.kind === 'exec') {
-        title = 'run command';
-        for (const row of req.subject.split('\n').slice(0, 8)) {
-          for (const piece of wrapAnsi(c.bone(row), cols - 8)) detail.push(piece);
-        }
-      } else if (req.kind === 'edit') {
-        title = 'edit file';
-        detail.push(c.bone(req.detail) + (req.outside ? c.glow('  outside the project') : ''));
-        if (req.preview) detail.push(...req.preview);
-      } else if (req.kind === 'net') {
-        title = 'network';
-        detail.push(c.bone(req.detail));
-      } else {
-        title = req.label;
-        detail.push(c.bone(truncateAnsi(req.detail, cols - 8)));
-      }
-      const prefix = req.agent ? `${req.agent} · ` : '';
-      const verdict = await choose<Verdict>({
-        title: prefix + title,
-        tone: tone(req.kind),
-        detail,
-        layout: 'row',
-        escape: 'deny',
-        options: [
-          { value: 'once', label: 'allow', key: 'y' },
-          { value: 'always', label: 'always', key: 'a' },
-          { value: 'deny', label: 'deny', key: 'n', tone: palette.rust },
-        ],
-      });
-      input.setHandler(this.keyHandler);
-      return verdict;
-    });
-  }
+confirm(req: ConfirmRequest): Promise<Verdict> {
+ return this.exclusive(async () => {
+  screen.spinner.stop();
+  const cols = Math.min(screen.cols, 104);
+  const prefix = req.agent ? `${req.agent} \u00b7 ` : '';
+  const label = prefix + (req.kind === 'exec' ? 'run' : req.kind === 'edit' ? 'edit' : req.kind === 'net' ? 'fetch' : req.label);
+  const subject = req.kind === 'exec' ? req.subject : req.detail;
+  const detail = [c.bone(oneLine(subject, cols - 8)) + (req.outside ? c.glow(' \u26a0 outside project') : '')];
+  const verdict = await choose<Verdict>({
+   title: label,
+   tone: tone(req.kind),
+   detail,
+   layout: 'row',
+   escape: 'deny',
+   options: [
+    { value: 'once', label: 'y', key: 'y' },
+    { value: 'always', label: 'a', key: 'a' },
+    { value: 'deny', label: 'n', key: 'n', tone: palette.rust },
+   ],
+  });
+  input.setHandler(this.keyHandler);
+  return verdict;
+ });
+ }
 
   ask(question: string, options?: string[]): Promise<string> {
     return this.exclusive(async () => {

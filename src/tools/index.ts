@@ -8,13 +8,15 @@ import { fetchTool } from './web.js';
 import { ocrTool, searchTool } from './apilx.js';
 import { diagnosticsTool } from './diagnostics.js';
 import { patchTool } from './patch.js';
+import { gitTool } from './git.js';
+import { formatTool, lintTool, testTool, httpTool } from './dev.js';
 import { skillTool } from './skill.js';
 import { writeTool } from './write.js';
 import type { ToolSpec } from '../types.js';
 import type { Tool } from './types.js';
 
 export function coreTools(): Tool[] {
-  return [readTool, grepTool, globTool, lsTool, editTool, writeTool, bashTool, jobTool, fetchTool, searchTool, ocrTool, diagnosticsTool, patchTool, skillTool, todoTool, askTool, taskTool];
+  return [readTool, grepTool, globTool, lsTool, editTool, writeTool, bashTool, jobTool, fetchTool, searchTool, ocrTool, diagnosticsTool, patchTool, gitTool, formatTool, lintTool, testTool, httpTool, skillTool, todoTool, askTool, taskTool];
 }
 
 export const EXPLORE_TOOLS = new Set(['read', 'grep', 'glob', 'ls', 'webfetch', 'websearch', 'ocr', 'diagnostics']);
