@@ -105,6 +105,12 @@ Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh 
 - `/undo` mengembalikan semua file yang diubah pada giliran terakhir; `/undo N` mengembalikan N giliran.
 - Sesi tersimpan otomatis dan bisa dilanjutkan.
 - Instruksi proyek dibaca dari `ZEPRH.md`, `AGENTS.md`, atau `CLAUDE.md` di folder kerja dan folder induknya, ditambah `~/.zeprh/ZEPRH.md` untuk preferensi global. `/init` meminta agen menulis `ZEPRH.md` untuk proyekmu.
+- Skill: bundle kemampuan yang auto-discover dari `.zeprh/skills/` (proyek) dan `~/.zeprh/skills/` (global). Tiap skill satu folder berisi `SKILL.md` (atau file `.md`). Ringkasan skill di-inject ke system prompt; agen memuat isi lengkapnya lewat tool `skill <nama>`. `/skills` melihat daftar, `/skills <nama>` membuka isinya.
+- Event per-giliran: setiap putaran model menampilkan `in N · out N` (token input/output) dan penghitung `turn N`. Tool menampilkan baris meta `status · latensi · ukuran` untuk `webfetch`, `websearch`, `ocr`, `bash`.
+
+## Skala UI
+
+Terminal bisa di-zoom dengan `ZEPRH_ZOOM=2` atau `3` (glyph dan spasi diperbesar). Default rapat; set `ZEPRH_ZOOM` lebih besar di terminal lebar.
 
 ## Provider
 
