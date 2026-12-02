@@ -1,5 +1,5 @@
 import type { ConfirmRequest, Sink, ToolEvent, Verdict } from '../core/sink.js';
-import type { Todo } from '../types.js';
+import type { Todo, Usage } from '../types.js';
 
 export interface PlainOptions {
   stream: boolean;
@@ -43,6 +43,10 @@ export class PlainSink implements Sink {
     const pad = '  '.repeat(this.depth);
     process.stderr.write(`${pad}[${ev.label}] ${ev.detail}${ev.summary ? ` -> ${ev.summary}` : ''}\n`);
   }
+
+ usage(_u: Usage): void {
+ return;
+ }
 
   notice(message: string, level: 'info' | 'warn' | 'error' = 'info'): void {
     if (level === 'info' && !this.opts.verbose) return;

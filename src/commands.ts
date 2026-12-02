@@ -6,6 +6,7 @@ import { configPreview } from './configview.js';
 import { MODES } from './core/permissions.js';
 import { listSessions, loadSession } from './core/session.js';
 import { runShell } from './core/shell.js';
+import { loadSkills } from './core/skills.js';
 import { PRESETS } from './providers/index.js';
 import type { Mode } from './types.js';
 import { choose, editor } from './ui/editor.js';
@@ -107,10 +108,10 @@ export const COMMANDS: Command[] = [
           options: MODES.map((m) => ({ value: m, label: m, hint: MODE_HELP[m] })),
           escape: app.perms.mode,
           tone: modeTone[app.perms.mode],
-        });
-      }
+ });
       app.setMode(mode);
       app.ui.notice(`mode: ${mode} (${MODE_HELP[mode]})`);
+ }
     },
   },
   {
@@ -158,13 +159,35 @@ export const COMMANDS: Command[] = [
       app.ui.lines(['', `   ${c.bone('input ')}${c.ash(fmtTokens(u.input) + ' tokens')}`, `   ${c.bone('output')} ${c.ash(fmtTokens(u.output) + ' tokens')}`, `   ${c.bone('context')} ${c.ash(`${fmtTokens(app.ctxTokens())} of ${fmtTokens(app.window)}`)}`]);
     },
   },
-  {
-    name: 'tools',
-    hint: 'list the tools the agent can use',
-    async run(app) {
-      app.ui.lines(['', ...app.tools.map((t) => `   ${c.bone(t.name.padEnd(28))}${c.ash(oneLine(t.description, Math.max(20, screen.cols - 36)))}`)]);
-    },
-  },
+{
+ name: 'tools',
+ hint: 'list the tools the agent can use',
+ async run(app) {
+ app.ui.lines(['', ...app.tools.map((t) => ` ${c.bone(t.name.padEnd(28))}${c.ash(oneLine(t.description, Math.max(20, screen.cols - 36)))}`)]);
+ },
+ },
+{
+ name: 'skills',
+ hint: 'list the skill bundles the agent can load',
+ async run(app, args) {
+ const skills = loadSkills(app.state.cwd);
+ const target = args.trim();
+ if (target) {
+ const s = skills.find((x) => x.name === target);
+ if (!s) {
+ const names = skills.map((x) => x.name);
+ const hint = names.length ? `. available: ${names.join(', ')}` : '';
+ return app.ui.notice(`unknown skill '${target}'${hint}`, 'error');
+ }
+ app.ui.lines(['', ` ${c.ember(c.bold(s.name))} ${c.ash(s.description)}`, c.faint(s.source), '', ...s.body.split('\n')]);
+ return;
+ }
+ if (skills.length === 0) {
+ return app.ui.lines(['', ` ${c.ash('no skills found. add a folder or .md file under:')} ${c.bone('.zeprh/skills')} ${c.faint('(project)')} ${c.bone('~/.zeprh/skills')} ${c.faint('(user)')}`]);
+ }
+ app.ui.lines(['', ...skills.map((s) => ` ${c.bone(s.name.padEnd(24))}${c.ash(oneLine(s.description, Math.max(16, screen.cols - 44)))}`), '', c.faint('show one: /skills <name>'), ' ']);
+ },
+ },
   {
     name: 'mcp',
     hint: 'MCP server status',

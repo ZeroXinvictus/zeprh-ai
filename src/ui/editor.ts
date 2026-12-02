@@ -1,4 +1,4 @@
-import { c, chip, modeTone, palette, type RGB } from './theme.js';
+import { c, chip, modeTone, pad, palette, type RGB } from './theme.js';
 import { input, type Key } from './keys.js';
 import { Region } from './region.js';
 import { screen } from './screen.js';

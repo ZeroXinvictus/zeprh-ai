@@ -193,6 +193,7 @@ export async function runLoop(env: LoopEnv): Promise<LoopResult> {
     if (env.beforeRequest) await env.beforeRequest();
     repairHistory(env.messages);
     turns++;
+ if (turns > 1) env.sink.notice(`turn ${turns}`, 'info');
     env.sink.status('thinking');
     let result: ChatResult;
     try {
@@ -217,6 +218,7 @@ export async function runLoop(env: LoopEnv): Promise<LoopResult> {
     }
     env.sink.textEnd();
     env.onUsage?.(result.usage);
+ env.sink.usage(result.usage);
     const content: Block[] = result.content.filter((b) => b.type !== 'text' || b.text.trim() !== '');
     if (content.length === 0) {
       env.sink.notice('the model returned an empty reply', 'warn');

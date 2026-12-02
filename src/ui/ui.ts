@@ -1,11 +1,11 @@
 import type { ConfirmRequest, Sink, ToolEvent, Verdict } from '../core/sink.js';
-import type { Todo } from '../types.js';
+import type { Todo, Usage } from '../types.js';
 import { fmtDuration, fmtTokens, truncateAnsi, visibleWidth, wrapAnsi } from '../util.js';
 import { choose, editor } from './editor.js';
 import { input, type KeyHandler } from './keys.js';
 import { MarkdownStream } from './markdown.js';
 import { screen } from './screen.js';
-import { c, color, palette, toolTone, type RGB } from './theme.js';
+import { c, color, palette, pad, toolTone, type RGB } from './theme.js';
 
 const GUTTER = '   ';
 
@@ -53,7 +53,7 @@ export class UI implements Sink {
     if (ev.label === 'plan' && !ev.isError) return;
     const col = tone(ev.kind);
     const width = Math.min(screen.cols - 1, 104);
-    const glyph = ev.isError ? c.rust('\u25B8') : color(col)('\u25B8');
+    const glyph = ev.isError ? c.rust(pad('\u25B8')) : color(col)(pad('\u25B8'));
     const label = c.bold(color(col)(ev.label.padEnd(6)));
     let right = '';
     if (ev.summary) right += ev.isError ? c.rust(ev.summary) : c.ash(ev.summary);
@@ -73,6 +73,12 @@ export class UI implements Sink {
       }
     }
   }
+
+ usage(u: Usage): void {
+ if (!screen.tty) return;
+ const parts = [`in ${fmtTokens(u.input)}`, `out ${fmtTokens(u.output)}`];
+ screen.line(`${GUTTER}${c.faint(pad('\u25CB'))} ${c.faint(parts.join(' \u00b7 '))}`);
+ }
 
   notice(message: string, level: 'info' | 'warn' | 'error' = 'info'): void {
     const mark = level === 'error' ? c.rust('×') : level === 'warn' ? c.glow('~') : c.ash('·');
@@ -208,6 +214,10 @@ class ChildSink implements Sink {
     this.count++;
     this.root.status(`agent ${this.label}: ${ev.label} ${ev.detail}`.slice(0, 90));
   }
+ usage(): void {
+ return;
+ }
+
   notice(message: string, level?: 'info' | 'warn' | 'error'): void {
     this.root.notice(`${this.label}: ${message}`, level);
   }

@@ -13,6 +13,7 @@ import type { Sink } from './core/sink.js';
 import { runSetup } from './core/setup.js';
 import { RunState } from './core/state.js';
 import { buildSystem, loadInstructions, type Instruction } from './core/system.js';
+import { skillIndex } from './core/skills.js';
 import { PRESETS, contextWindowFor, createProvider, isConfigured, type Resolved } from './providers/index.js';
 import { coreTools } from './tools/index.js';
 import { mcpTools } from './tools/mcp.js';
@@ -138,7 +139,7 @@ export class App {
     const key = `${this.state.cwd}|${this.perms.mode}|${this.resolved.model}|${sub ?? ''}`;
     const now = Date.now();
     if (this.sysCache && this.sysCache.key === key && now - this.sysCache.at < 15000) return this.sysCache.text;
-    const text = buildSystem({ cwd: this.state.cwd, mode: this.perms.mode, model: this.resolved.model, instructions: this.instructions, subagent: sub });
+    const text = buildSystem({ cwd: this.state.cwd, mode: this.perms.mode, model: this.resolved.model, instructions: this.instructions, skills: sub ? undefined : skillIndex(this.state.cwd), subagent: sub });
     this.sysCache = { key, at: now, text };
     return text;
   }

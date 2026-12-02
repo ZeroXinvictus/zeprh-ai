@@ -1,4 +1,4 @@
-import type { Todo, ToolUseBlock } from '../types.js';
+import type { Todo, ToolUseBlock, Usage } from '../types.js';
 import type { AccessKind } from '../tools/types.js';
 
 export interface ToolEvent {
@@ -31,6 +31,7 @@ export interface Sink {
   text(delta: string): void;
   textEnd(): void;
   tool(ev: ToolEvent): void;
+ usage(u: Usage): void;
   notice(message: string, tone?: 'info' | 'warn' | 'error'): void;
   confirm(req: ConfirmRequest): Promise<Verdict>;
   ask(question: string, options?: string[]): Promise<string>;

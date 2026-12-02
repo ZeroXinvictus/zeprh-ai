@@ -96,6 +96,7 @@ export interface SystemOptions {
   mode: Mode;
   model: string;
   instructions: Instruction[];
+  skills?: string;
   subagent?: 'explore' | 'general';
 }
 
@@ -108,6 +109,9 @@ export function buildSystem(o: SystemOptions): string {
     return `${SUB}\n\n${role}\n\n# Environment\n${environment(o.cwd, o.mode, o.model)}`;
   }
   let text = `${CORE}\n\n# Environment\n${environment(o.cwd, o.mode, o.model)}`;
+  if (o.skills) {
+    text += `\n\n${o.skills}`;
+  }
   if (o.instructions.length) {
     text += '\n\n# Project instructions\nThese files were written by the user. Follow them.';
     for (const i of o.instructions) text += `\n\n## ${i.file}\n${i.text}`;

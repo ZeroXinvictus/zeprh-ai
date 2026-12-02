@@ -1,5 +1,23 @@
 export type RGB = [number, number, number];
 
+export const zoom: number = (() => {
+const v = process.env.ZEPRH_ZOOM ? Number(process.env.ZEPRH_ZOOM) : 0;
+if (!Number.isFinite(v) || v < 0) return 0;
+return Math.min(3, Math.floor(v));
+})();
+
+export function pad(text: string): string {
+if (zoom === 0 || text === '') return text;
+const glyphs = [...text].filter((c) => c !== ' ');
+const out: string[] = [];
+for (let i = 0; i < [...text].length; i++) {
+const ch = text[i]!;
+if (ch === ' ') out.push(' ');
+else out.push(' '.repeat(zoom - 1) + ch);
+}
+return out.join('');
+}
+
 function detectLevel(): 0 | 1 | 2 | 3 {
   const env = process.env;
   if (env.NO_COLOR !== undefined && env.NO_COLOR !== '') return 0;
