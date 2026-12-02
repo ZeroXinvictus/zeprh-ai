@@ -209,7 +209,7 @@ export class McpClient {
       else throw new Error('needs either "command" or "url"');
       await this.transport.request(
         'initialize',
-        { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'kiln', version: __VERSION__ } },
+        { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'zeprh', version: __VERSION__ } },
         undefined,
         20000,
       );

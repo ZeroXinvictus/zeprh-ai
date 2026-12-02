@@ -2,7 +2,7 @@ import { anySignal, plural } from '../util.js';
 import { ToolError, clipMiddle, optNum, reqStr } from './util.js';
 import type { Tool } from './types.js';
 
-const UA = 'Mozilla/5.0 (compatible; KilnAgent/0.1; +https://github.com/kiln-agent)';
+const UA = 'Mozilla/5.0 (compatible; ZeprhAgent/0.1; +https://github.com/zeprh-agent)';
 
 const ENTITIES: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '-', mdash: '-', hellip: '...', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"' };
 

@@ -59,7 +59,7 @@ export class Permissions {
     if (this.matches([...this.allow, ...this.granted], tool, access, true)) return { action: 'allow' };
     if (access.kind === 'edit' && this.mode === 'edit' && !access.outside) return { action: 'allow' };
     if (access.kind === 'exec' && access.safe) return { action: 'allow' };
-    if (!this.interactive) return { action: 'deny', reason: 'this action needs the user to approve it, and no one is available. Run kiln with --yolo or add an allow rule to the config' };
+    if (!this.interactive) return { action: 'deny', reason: 'this action needs the user to approve it, and no one is available. Run zeprh with --yolo or add an allow rule to the config' };
     return { action: 'ask' };
   }
 

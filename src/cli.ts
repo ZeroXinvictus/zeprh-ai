@@ -42,13 +42,13 @@ function parse(argv: string[]): Parsed {
 }
 
 const HELP = `
-${c.bold(c.ember('kiln'))} ${c.ash('agentic coding in your terminal')}
+${c.bold(c.ember('zeprh'))} ${c.ash('agentic coding in your terminal')}
 
 ${c.bold('usage')}
-  kiln                         start an interactive session
-  kiln "fix the failing test"  start with a first task
-  kiln run "explain src/"      run once, print the answer, exit
-  cat log.txt | kiln run "find the root cause"
+  zeprh                         start an interactive session
+  zeprh "fix the failing test"  start with a first task
+  zeprh run "explain src/"      run once, print the answer, exit
+  cat log.txt | zeprh run "find the root cause"
 
 ${c.bold('commands')}
   setup                        choose provider, key and model
@@ -71,7 +71,7 @@ ${c.bold('options')}
       --mode <ask|edit|plan|auto>
       --yolo                   approve every action (same as --mode auto)
       --cwd <dir>              work in another folder
-  -p, --print                  non-interactive, same as: kiln run
+  -p, --print                  non-interactive, same as: zeprh run
       --json                   with run: print a JSON result
       --verbose                with run: log tool calls to stderr
       --max-turns <n>          limit agent turns
@@ -133,7 +133,7 @@ function sessionsCommand(args: string[], flags: Map<string, string | true>): voi
   const action = flags.get("delete") ? "delete" : flags.get("clear") ? "clear" : args[0];
   if (action === "delete") {
     const target = args.find((x) => x !== "delete");
-    if (!target) fail("usage: kiln sessions delete <id>");
+    if (!target) fail("usage: zeprh sessions delete <id>");
     if (!deleteSession(target)) fail(`no saved session matches '${target}'`);
     process.stdout.write(`removed session ${target}\n`);
     return;
@@ -160,7 +160,7 @@ function providerCommand(args: string[]): void {
     if (mode === "list" || !mode) {
       const stored = Object.keys(cfg.providers).filter((id) => cfg.providers[id]?.apiKey || process.env[presetFor(id).envKey]);
       if (stored.length === 0) {
-        process.stdout.write("no API keys are stored. run: kiln setup\n");
+        process.stdout.write("no API keys are stored. run: zeprh setup\n");
         return;
       }
       for (const id of stored) {
@@ -173,7 +173,7 @@ function providerCommand(args: string[]): void {
     }
     if (mode === "clear") {
       const target = rest[1];
-      if (!target) fail("usage: kiln provider key clear <provider>");
+      if (!target) fail("usage: zeprh provider key clear <provider>");
       const cfg2 = loadConfig();
       if (!cfg2.providers[target]) fail(`no stored configuration for provider '${target}'`);
       delete cfg2.providers[target];
@@ -184,7 +184,7 @@ function providerCommand(args: string[]): void {
     }
     fail(`unknown provider action '${mode}'. use list or clear`);
   }
-  fail(`unknown provider action '${sub}'. use: kiln provider key list | clear <provider>`);
+  fail(`unknown provider action '${sub}'. use: zeprh provider key list | clear <provider>`);
 }
 
 function jobsCommand(): void {
@@ -217,17 +217,17 @@ function jobsCommand(): void {
 
 function docsCommand(): void {
   const docs = [
-    "# Kiln reference",
+    "# Zeprh reference",
     "",
     "## Install",
     "    ./install.sh",
     "",
     "## Usage",
-    "    cd my-project && kiln",
-    "    kiln run 'fix the failing test'",
-    "    kiln -c            continue last session",
-    "    kiln sessions      list saved sessions",
-    "    kiln mcp add files npx -y @modelcontextprotocol/server-filesystem /path",
+    "    cd my-project && zeprh",
+    "    zeprh run 'fix the failing test'",
+    "    zeprh -c            continue last session",
+    "    zeprh sessions      list saved sessions",
+    "    zeprh mcp add files npx -y @modelcontextprotocol/server-filesystem /path",
     "",
     "## Slash commands",
     "    /help /clear /model /provider /mode /compact /sessions /cost /tools /mcp /init /undo /diff /export /config /exit",
@@ -239,10 +239,10 @@ function docsCommand(): void {
     "    auto  everything is automatic (same as --yolo)",
     "",
     "## Config",
-    "    All config is stored in ~/.kiln/config.json (owner-only permissions).",
-    "    Run kiln setup to choose a provider, paste a key and pick a model.",
+    "    All config is stored in ~/.zeprh/config.json (owner-only permissions).",
+    "    Run zeprh setup to choose a provider, paste a key and pick a model.",
   ];
-  const out = path.join(process.cwd(), "KILN_DOCS.md");
+  const out = path.join(process.cwd(), "ZEPRH_DOCS.md");
   fs.writeFileSync(out, docs.join("\n") + "\n");
   process.stdout.write(`wrote ${homeRel(out)}\n`);
 }
@@ -254,14 +254,14 @@ function mcpCommand(args: string[], flags: Map<string, string | true>): void {
   if (action === 'list' || !action) {
     const entries = Object.entries(cfg.mcp);
     if (entries.length === 0) {
-      process.stdout.write(`no MCP servers. add one: kiln mcp add <name> <command> [args]\n`);
+      process.stdout.write(`no MCP servers. add one: zeprh mcp add <name> <command> [args]\n`);
       return;
     }
     for (const [n, s] of entries) process.stdout.write(`${n.padEnd(18)}${s.url ? s.url : [s.command, ...(s.args ?? [])].join(' ')}\n`);
     return;
   }
   if (action === 'add') {
-    if (!name) fail('usage: kiln mcp add <name> <command> [args...]  or  kiln mcp add <name> --url <url>');
+    if (!name) fail('usage: zeprh mcp add <name> <command> [args...]  or  zeprh mcp add <name> --url <url>');
     const entry: McpServerConfig = {};
     const url = flags.get('url');
     if (typeof url === 'string') entry.url = url;
@@ -293,7 +293,7 @@ function restoreTerminal(): void {
 async function main(): Promise<void> {
   const { positional, flags } = parse(process.argv.slice(2));
   if (flags.get('version')) {
-    process.stdout.write(`kiln ${__VERSION__}\n`);
+    process.stdout.write(`zeprh ${__VERSION__}\n`);
     return;
   }
   if (flags.get('help') || positional[0] === 'help') {
@@ -328,7 +328,7 @@ async function main(): Promise<void> {
     let prompt = promptWords.join(' ').trim();
     const piped = await readStdin(prompt ? 400 : 0);
     if (piped.trim()) prompt = prompt ? `${prompt}\n\n<stdin>\n${piped.trim()}\n</stdin>` : piped.trim();
-    if (!prompt) fail('nothing to do. usage: kiln run "your task"');
+    if (!prompt) fail('nothing to do. usage: zeprh run "your task"');
     const app = new App(appOptions(flags));
     app.perms.interactive = false;
     try {
@@ -342,7 +342,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  if (!input.interactive) fail('kiln needs an interactive terminal. for scripts use: kiln run "your task"');
+  if (!input.interactive) fail('zeprh needs an interactive terminal. for scripts use: zeprh run "your task"');
   const app = new App(appOptions(flags));
   input.start();
   process.on('exit', restoreTerminal);
@@ -366,7 +366,7 @@ async function main(): Promise<void> {
   }
   app.shutdown();
   screen.line();
-  screen.line(` ${c.faint('session ' + app.session.id + '  ·  resume with: kiln -r ' + app.session.id.slice(0, 8))}`);
+  screen.line(` ${c.faint('session ' + app.session.id + '  ·  resume with: zeprh -r ' + app.session.id.slice(0, 8))}`);
   process.exit(0);
 }
 

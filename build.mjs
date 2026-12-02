@@ -5,7 +5,7 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 
 const options = {
   entryPoints: ['src/cli.ts'],
-  outfile: 'dist/kiln.mjs',
+  outfile: 'dist/zeprh.mjs',
   bundle: true,
   platform: 'node',
   format: 'esm',
@@ -23,5 +23,5 @@ if (process.argv.includes('--watch')) {
   await ctx.watch();
 } else {
   await build(options);
-  chmodSync('dist/kiln.mjs', 0o755);
+  chmodSync('dist/zeprh.mjs', 0o755);
 }

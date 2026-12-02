@@ -1,6 +1,6 @@
-# Kiln
+# Zeprh
 
-Agen coding yang hidup di terminal. Kiln membaca kode, menjalankan perintah, mengedit file, dan memverifikasi hasilnya sendiri sampai tugasnya selesai. Tanpa dependency runtime: satu file JavaScript, UI terminal dibuat dari nol.
+Agen coding yang hidup di terminal. Zeprh membaca kode, menjalankan perintah, mengedit file, dan memverifikasi hasilnya sendiri sampai tugasnya selesai. Tanpa dependency runtime: satu file JavaScript, UI terminal dibuat dari nol.
 
 ## Instalasi
 
@@ -9,54 +9,54 @@ Butuh Node.js 20 atau lebih baru.
 Cara tercepat (global, dari npm registry):
 
 ```bash
-npm install -g kiln-cli-agent
+npm install -g zeprh-cli-agent
 ```
 
-Ini memasang perintah `kiln`. Langsung pakai:
+Ini memasang perintah `zeprh`. Langsung pakai:
 
 ```bash
 cd proyek-kamu
-kiln
+zeprh
 ```
 
 Alternatif dari source / git:
 
 ```bash
-git clone https://github.com/ZeroXinvictus/kiln.git
-cd kiln
+git clone https://github.com/ZeroXinvictus/zeprh.git
+cd zeprh
 ./install.sh
 ```
 
 atau langsung dari git tanpa build tools:
 
 ```bash
-npm install -g github:ZeroXinvictus/kiln
+npm install -g github:ZeroXinvictus/zeprh
 ```
 
 ## Pemakaian
 
 ```bash
 cd proyek-kamu
-kiln
+zeprh
 ```
 
-Saat pertama kali jalan, Kiln membuka wizard singkat: pilih provider, tempel API key, pilih model. Koneksi dites langsung, lalu konfigurasi disimpan di `~/.kiln/config.json` dengan izin hanya untuk pemilik. Kalau variabel lingkungan seperti `ANTHROPIC_API_KEY` sudah ada, wizard memakainya.
+Saat pertama kali jalan, Zeprh membuka wizard singkat: pilih provider, tempel API key, pilih model. Koneksi dites langsung, lalu konfigurasi disimpan di `~/.zeprh/config.json` dengan izin hanya untuk pemilik. Kalau variabel lingkungan seperti `ANTHROPIC_API_KEY` sudah ada, wizard memakainya.
 
 ```bash
-kiln "perbaiki test yang gagal"        sesi interaktif dengan tugas pertama
-kiln run "jelaskan folder src"         sekali jalan, cetak jawaban, keluar
-cat error.log | kiln run "cari akar masalahnya"
-kiln run --json "ringkas repo ini"     keluaran JSON untuk skrip
-kiln -c                                lanjutkan sesi terakhir di folder ini
-kiln -r <id>                           lanjutkan sesi tertentu
-kiln sessions                          daftar sesi tersimpan
-kiln sessions delete <id> hapus satu sesi tersimpan
-kiln sessions clear hapus semua sesi tersimpan
-kiln provider key list lihat provider mana yang menyimpan key
-kiln provider key clear <provider> hapus key yang tersimpan
-kiln jobs daftar log job latar belakang
-kiln docs buka panduan lokal
-kiln setup                             ganti provider, key, atau model
+zeprh "perbaiki test yang gagal"        sesi interaktif dengan tugas pertama
+zeprh run "jelaskan folder src"         sekali jalan, cetak jawaban, keluar
+cat error.log | zeprh run "cari akar masalahnya"
+zeprh run --json "ringkas repo ini"     keluaran JSON untuk skrip
+zeprh -c                                lanjutkan sesi terakhir di folder ini
+zeprh -r <id>                           lanjutkan sesi tertentu
+zeprh sessions                          daftar sesi tersimpan
+zeprh sessions delete <id> hapus satu sesi tersimpan
+zeprh sessions clear hapus semua sesi tersimpan
+zeprh provider key list lihat provider mana yang menyimpan key
+zeprh provider key clear <provider> hapus key yang tersimpan
+zeprh jobs daftar log job latar belakang
+zeprh docs buka panduan lokal
+zeprh setup                             ganti provider, key, atau model
 ```
 
 ## Di dalam sesi
@@ -94,38 +94,38 @@ Di prompt izin, `a` (always) mengingat aturan untuk sesi itu. Aturan permanen di
 }
 ```
 
-Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`kiln run`) menolak aksi yang butuh persetujuan kecuali ada `--yolo` atau aturan allow.
+Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh run`) menolak aksi yang butuh persetujuan kecuali ada `--yolo` atau aturan allow.
 
 ## Yang bisa dilakukan agen
 
-- Tool: `read`, `edit` (dengan pencocokan toleran terhadap indentasi), `write`, `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch`, `websearch` (Bing dan Google), `ocr` (teks dari gambar/screenshot), `todo`, `ask`, `task`.
+- Tool: `read`, `edit` (dengan pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch`, `websearch` (Bing dan Google), `ocr` (teks dari gambar/screenshot), `todo`, `ask`, `task`.
 - Pemanggilan tool yang saling bebas berjalan paralel.
 - `task` menjalankan sub-agen dengan konteks sendiri. Sub-agen `explore` bersifat baca-saja dan beberapa bisa jalan bersamaan.
 - Konteks dikompresi otomatis saat mendekati 80 persen jendela model, atau manual lewat `/compact`.
 - `/undo` mengembalikan semua file yang diubah pada giliran terakhir; `/undo N` mengembalikan N giliran.
 - Sesi tersimpan otomatis dan bisa dilanjutkan.
-- Instruksi proyek dibaca dari `KILN.md`, `AGENTS.md`, atau `CLAUDE.md` di folder kerja dan folder induknya, ditambah `~/.kiln/KILN.md` untuk preferensi global. `/init` meminta agen menulis `KILN.md` untuk proyekmu.
+- Instruksi proyek dibaca dari `ZEPRH.md`, `AGENTS.md`, atau `CLAUDE.md` di folder kerja dan folder induknya, ditambah `~/.zeprh/ZEPRH.md` untuk preferensi global. `/init` meminta agen menulis `ZEPRH.md` untuk proyekmu.
 
 ## Provider
 
 Anthropic (API asli), OpenAI, OpenRouter, Google Gemini, DeepSeek, Groq, Ollama (lokal), dan endpoint kustom apa pun yang kompatibel dengan OpenAI. Ganti kapan saja dengan `/provider` dan `/model`, atau per jalan dengan `--provider` dan `--model`.
 
-Variabel lingkungan: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, serta `KILN_BASE_URL` dan `KILN_MODEL` untuk menimpa endpoint dan model.
+Variabel lingkungan: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY`, `GROQ_API_KEY`, serta `ZEPRH_BASE_URL` dan `ZEPRH_MODEL` untuk menimpa endpoint dan model.
 
 ## MCP
 
 ```bash
-kiln mcp add files npx -y @modelcontextprotocol/server-filesystem /path
-kiln mcp add remote --url https://example.com/mcp
-kiln mcp list
-kiln mcp remove files
+zeprh mcp add files npx -y @modelcontextprotocol/server-filesystem /path
+zeprh mcp add remote --url https://example.com/mcp
+zeprh mcp list
+zeprh mcp remove files
 ```
 
 Server stdio dan HTTP didukung. Tool-nya muncul sebagai `mcp__<server>__<tool>` dan selalu meminta persetujuan di mode `ask`. Server MCP hanya dibaca dari config pengguna, tidak pernah dari folder proyek.
 
 ## Tool web dan OCR
 
-Kiln membawa tool `websearch` (mesin Bing/Google) dan `ocr` (mengambil teks dari gambar atau screenshot) yang berjalan lewat endpoint `apixzz.my-website.eu.cc`. Keduanya tidak butuh key. Untuk mengganti host, ubah konstanta `APILX_BASE` di `src/tools/apilx.ts`.
+Zeprh membawa tool `websearch` (mesin Bing/Google) dan `ocr` (mengambil teks dari gambar atau screenshot) yang berjalan lewat endpoint `apixzz.my-website.eu.cc`. Keduanya tidak butuh key. Untuk mengganti host, ubah konstanta `APILX_BASE` di `src/tools/apilx.ts`.
 
 ## Struktur kode
 

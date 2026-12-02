@@ -170,7 +170,7 @@ export const COMMANDS: Command[] = [
     hint: 'MCP server status',
     async run(app) {
       if (app.mcp.length === 0) {
-        return app.ui.lines(['', `   ${c.ash('no MCP servers configured. add one with:')} ${c.bone('kiln mcp add <name> <command> [args]')}`]);
+        return app.ui.lines(['', `   ${c.ash('no MCP servers configured. add one with:')} ${c.bone('zeprh mcp add <name> <command> [args]')}`]);
       }
       app.ui.lines(['']);
       for (const m of app.mcp) {
@@ -181,10 +181,10 @@ export const COMMANDS: Command[] = [
   },
   {
     name: 'init',
-    hint: 'have the agent write a KILN.md for this project',
+    hint: 'have the agent write a ZEPRH.md for this project',
     async run(app) {
       await app.turn(
-        'Explore this repository and write a KILN.md file in the project root for future agents working here. Cover: what the project is, how to build, test and run it, the directory layout, code conventions that are not obvious, and pitfalls. Keep it under 80 lines and factual. If KILN.md already exists, improve it instead of replacing it.',
+        'Explore this repository and write a ZEPRH.md file in the project root for future agents working here. Cover: what the project is, how to build, test and run it, the directory layout, code conventions that are not obvious, and pitfalls. Keep it under 80 lines and factual. If ZEPRH.md already exists, improve it instead of replacing it.',
       );
     },
   },
@@ -238,7 +238,7 @@ export const COMMANDS: Command[] = [
     name: 'export',
     hint: 'write this session to a markdown file',
     async run(app, args) {
-      const file = path.resolve(app.state.cwd, args.trim() || `kiln-${app.session.id}.md`);
+      const file = path.resolve(app.state.cwd, args.trim() || `zeprh-${app.session.id}.md`);
       const out: string[] = [`# ${app.session.title || app.session.id}`, ''];
       for (const m of app.session.messages) {
         for (const b of m.content) {
@@ -259,12 +259,12 @@ export const COMMANDS: Command[] = [
   },
   {
     name: 'exit',
-    hint: 'leave kiln',
+    hint: 'leave zeprh',
     async run() {
       return 'exit';
     },
   },
-  { name: 'quit', hint: 'leave kiln', hidden: true, run: async () => 'exit' },
+  { name: 'quit', hint: 'leave zeprh', hidden: true, run: async () => 'exit' },
 ];
 
 export async function runCommand(app: App, line: string): Promise<void> {

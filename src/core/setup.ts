@@ -14,7 +14,7 @@ async function ask(label: string, hint: string, placeholder: string, initial?: s
 
 export async function runSetup(cfg: Config): Promise<boolean> {
   screen.line();
-  screen.line(` ${c.bold(c.ember('kiln'))} ${c.ash('setup')}`);
+  screen.line(` ${c.bold(c.ember('zeprh'))} ${c.ash('setup')}`);
   screen.line(` ${c.faint('pick a provider, paste a key, choose a model')}`);
   screen.line();
 

@@ -65,7 +65,7 @@ export class App {
   async init(interactive: boolean): Promise<void> {
     let id = this.opts.provider ?? this.cfg.provider ?? PRESETS.find((p) => p.id !== 'custom' && p.id !== 'ollama' && isConfigured(this.cfg, p.id))?.id;
     if (!id || !isConfigured(this.cfg, id)) {
-      if (!interactive) throw new Error('no provider configured. Set ANTHROPIC_API_KEY (or another provider key) or run: kiln setup');
+      if (!interactive) throw new Error('no provider configured. Set ANTHROPIC_API_KEY (or another provider key) or run: zeprh setup');
       if (!(await runSetup(this.cfg))) throw new Error('setup was cancelled');
       id = this.cfg.provider!;
     }
@@ -328,7 +328,7 @@ export class App {
         commands: COMMANDS.filter((x) => !x.hidden).map((x) => ({ name: x.name, hint: x.hint })),
         placeholder: 'describe a task, or / for commands',
         rule: () => ({
-          left: `${c.bold(c.ember('kiln'))} ${c.faint(path.basename(this.state.cwd) || this.state.cwd)}`,
+          left: `${c.bold(c.ember('zeprh'))} ${c.faint(path.basename(this.state.cwd) || this.state.cwd)}`,
           right: modeChip(this.perms.mode),
           tone: [0, 0, 0],
         }),

@@ -56,7 +56,7 @@ const KEEP_TAIL = 150_000;
 export function runShell(command: string, opts: ShellOptions): Promise<ShellResult> {
   return new Promise((resolve) => {
     const win = process.platform === 'win32';
-    const script = win ? command : `${command}\n__kiln_rc=$?\npwd >&3 2>/dev/null\nexit $__kiln_rc`;
+    const script = win ? command : `${command}\n__zeprh_rc=$?\npwd >&3 2>/dev/null\nexit $__zeprh_rc`;
     const child = win
       ? spawn('cmd.exe', ['/d', '/s', '/c', command], { cwd: opts.cwd, env: shellEnv(), stdio: ['ignore', 'pipe', 'pipe'] })
       : spawn(posixShell(), ['-c', script], {

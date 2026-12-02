@@ -29,7 +29,7 @@ export interface Config {
 }
 
 export function homeDir(): string {
-  return process.env.KILN_HOME || path.join(os.homedir(), '.kiln');
+  return process.env.ZEPRH_HOME || path.join(os.homedir(), '.zeprh');
 }
 
 export const paths = {
@@ -37,7 +37,7 @@ export const paths = {
   sessions: () => path.join(homeDir(), 'sessions'),
   history: () => path.join(homeDir(), 'history.jsonl'),
   jobs: () => path.join(homeDir(), 'jobs'),
-  instructions: () => path.join(homeDir(), 'KILN.md'),
+  instructions: () => path.join(homeDir(), 'ZEPRH.md'),
 };
 
 function defaults(): Config {

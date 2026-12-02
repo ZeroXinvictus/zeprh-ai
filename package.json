@@ -1,10 +1,10 @@
 {
-  "name": "kiln",
-  "version": "0.1.2",
-  "description": "Kiln, an agentic coding terminal with its own interface, multi-provider models, MCP and sub-agents",
+  "name": "zeprh-ai",
+  "version": "0.2.0",
+  "description": "Zeprh, an agentic coding terminal with its own interface, multi-provider models, MCP and sub-agents",
   "type": "module",
   "bin": {
-    "kiln": "dist/kiln.mjs"
+    "zeprh": "dist/zeprh.mjs"
   },
   "files": [
     "dist",
@@ -19,12 +19,12 @@
     "dev": "node build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test test/*.test.ts",
-    "start": "node dist/kiln.mjs",
+    "start": "node dist/zeprh.mjs",
     "prepublishOnly": "node build.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kiln-ai/kiln.git"
+    "url": "git+https://github.com/zeprh-ai/zeprh.git"
   },
   "keywords": [
     "ai",

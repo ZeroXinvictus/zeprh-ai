@@ -107,7 +107,7 @@ export const PRESETS: Preset[] = [
     hint: 'any OpenAI compatible server',
     kind: 'openai',
     baseUrl: '',
-    envKey: 'KILN_API_KEY',
+    envKey: 'ZEPRH_API_KEY',
     needsKey: false,
     defaultModel: '',
     models: [],
@@ -134,19 +134,19 @@ export function resolveKey(cfg: Config, id: string): string | undefined {
 export function isConfigured(cfg: Config, id: string | undefined): boolean {
   if (!id) return false;
   const preset = presetFor(id);
-  if (id === 'custom') return !!(cfg.providers.custom?.baseUrl || process.env.KILN_BASE_URL) && !!(cfg.providers.custom?.model || process.env.KILN_MODEL);
+  if (id === 'custom') return !!(cfg.providers.custom?.baseUrl || process.env.ZEPRH_BASE_URL) && !!(cfg.providers.custom?.model || process.env.ZEPRH_MODEL);
   return !preset.needsKey || !!resolveKey(cfg, id);
 }
 
 export function createProvider(cfg: Config, id: string, modelOverride?: string): Resolved {
   const preset = presetFor(id);
   const entry = cfg.providers[id] ?? {};
-  const model = modelOverride || process.env.KILN_MODEL || entry.model || preset.defaultModel;
-  const baseUrl = process.env.KILN_BASE_URL || entry.baseUrl || preset.baseUrl;
+  const model = modelOverride || process.env.ZEPRH_MODEL || entry.model || preset.defaultModel;
+  const baseUrl = process.env.ZEPRH_BASE_URL || entry.baseUrl || preset.baseUrl;
   const key = resolveKey(cfg, id);
-  if (preset.needsKey && !key) throw new Error(`no API key for ${preset.label}. Set ${preset.envKey} or run: kiln setup`);
-  if (!baseUrl) throw new Error('no base URL configured. Run: kiln setup');
-  if (!model) throw new Error('no model configured. Run: kiln setup, or pass --model');
+  if (preset.needsKey && !key) throw new Error(`no API key for ${preset.label}. Set ${preset.envKey} or run: zeprh setup`);
+  if (!baseUrl) throw new Error('no base URL configured. Run: zeprh setup');
+  if (!model) throw new Error('no model configured. Run: zeprh setup, or pass --model');
   const provider: Provider = preset.kind === 'anthropic' ? new AnthropicProvider(key!, baseUrl) : new OpenAIProvider(id, key, baseUrl);
   return { provider, preset, model, baseUrl };
 }
