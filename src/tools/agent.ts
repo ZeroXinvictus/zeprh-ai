@@ -1,85 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { execFileSync } from 'node:child_process';
 import { ToolError, clipMiddle, optStr, optNum, optBool } from './util.js';
 import type { Tool } from './types.js';
 import type { Plan } from '../core/state.js';
-
-const MEMORY_DIR = path.join(os.homedir(), '.zeprh', 'memory');
-
-function ensureDir(): void {
-if (!fs.existsSync(MEMORY_DIR)) fs.mkdirSync(MEMORY_DIR, { recursive: true });
-}
-
-function memoryFile(key: string): string {
-const safe = key.replace(/[^a-z0-9_-]/gi, '_').toLowerCase();
-return path.join(MEMORY_DIR, `${safe}.md`);
-}
-
-export const memoryTool: Tool = {
-name: 'memory',
-label: 'memory',
-description:
- 'Persistent knowledge store. Use action=read to fetch a memory, action=write to create/update one, action=list to see all, action=delete to remove. ' +
- 'Memories are markdown files stored in ~/.zeprh/memory/ and survive across sessions. Use for facts, decisions, preferences, and context that should persist.',
-schema: {
-type: 'object',
-properties: {
-action: { type: 'string', enum: ['read', 'write', 'list', 'delete'], description: 'What to do' },
-key: { type: 'string', description: 'Memory key (e.g. "project-architecture", "user-preferences")' },
-content: { type: 'string', description: 'Markdown content (for write)' },
-},
-required: ['action'],
-},
-access: (input) => ({ kind: 'edit', subject: optStr(input, 'key') ?? 'memory' }),
-describe: (input) => `${optStr(input, 'action')} ${optStr(input, 'key') ?? ''}`.trim(),
-parallel: () => false,
-async run(input) {
-const action = optStr(input, 'action');
-switch (action) {
-case 'read': {
-const key = optStr(input, 'key');
-if (!key) throw new ToolError('read requires a key');
-const file = memoryFile(key);
-if (!fs.existsSync(file)) return { text: `(memory '${key}' does not exist)`, summary: 'not found' };
-const text = fs.readFileSync(file, 'utf8');
-return { text, summary: `memory '${key}'`, meta: `${Math.ceil(text.length / 1024)}KB` };
-}
-case 'write': {
-const key = optStr(input, 'key');
-const content = optStr(input, 'content');
-if (!key || !content) throw new ToolError('write requires key and content');
-ensureDir();
-const file = memoryFile(key);
-const isNew = !fs.existsSync(file);
-fs.writeFileSync(file, content);
-return { text: isNew ? `created memory '${key}'` : `updated memory '${key}'`, summary: isNew ? 'created' : 'updated', meta: `${Math.ceil(content.length / 1024)}KB` };
-}
-case 'list': {
-ensureDir();
-const files = fs.readdirSync(MEMORY_DIR).filter((f) => f.endsWith('.md'));
-if (files.length === 0) return { text: '(no memories stored)', summary: '0 memories' };
-const lines = files.map((f) => {
-const stat = fs.statSync(path.join(MEMORY_DIR, f));
-const key = f.replace(/\.md$/, '');
-return ` ${key} (${Math.ceil(stat.size / 1024)}KB, ${stat.mtime.toISOString().slice(0, 10)})`;
-});
-return { text: lines.join('\n'), summary: `${files.length} memories` };
-}
-case 'delete': {
-const key = optStr(input, 'key');
-if (!key) throw new ToolError('delete requires a key');
-const file = memoryFile(key);
-if (!fs.existsSync(file)) return { text: `(memory '${key}' does not exist)`, summary: 'not found' };
-fs.unlinkSync(file);
-return { text: `deleted memory '${key}'`, summary: 'deleted' };
-}
-default:
-throw new ToolError(`unknown action '${action}'. Use read, write, list, or delete.`);
-}
-}
-};
 
 export const planTool: Tool = {
 name: 'plan',
