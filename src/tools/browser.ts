@@ -82,6 +82,8 @@ async run(input, ctx) {
 const url = optStr(input, 'url');
 if (!url) throw new ToolError('url is required');
 if (!/^https?:/i.test(url)) throw new ToolError('only http/https URLs are supported');
+const host = new URL(url).hostname;
+if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1' || host === '[::1]') throw new ToolError('refusing to connect to localhost / private addresses');
 const action = optStr(input, 'action') ?? 'read';
 const timeoutMs = Math.min(90, Math.max(5, Math.floor(optNum(input, 'timeout') ?? 30))) * 1000;
 const maxChars = Math.min(100_000, Math.max(1000, Math.floor(optNum(input, 'maxChars') ?? 40_000)));

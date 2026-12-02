@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { ToolError, clipMiddle, optStr, optBool } from './util.js';
+import { ToolError, clipMiddle, optStr, optNum, optBool } from './util.js';
 import type { Tool } from './types.js';
 import type { Plan } from '../core/state.js';
 
@@ -166,7 +166,7 @@ return 'git diff';
 parallel: () => true,
 async run(input, ctx) {
 const action = optStr(input, 'action');
-const ctxLines = Math.min(20, Math.max(0, Math.floor(optStr(input, 'context') === undefined ? 3 : Number(optStr(input, 'context') ?? 3))));
+const ctxLines = Math.min(20, Math.max(0, Math.floor(optNum(input, 'context') ?? 3)));
 if (action === 'files') {
 const a = optStr(input, 'a');
 const b = optStr(input, 'b');

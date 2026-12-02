@@ -79,12 +79,11 @@ export const formatTool: Tool = {
   const has = (name: string) => name in allDeps || !!hasNodeModule(cwd, name);
 
   if (has('prettier')) {
-   cmd = 'node';
-   args = [hasNodeModule(cwd, 'prettier') ?? pmBin('prettier'), check ? '--check' : '', target, '--write'];
-   if (check) args = [hasNodeModule(cwd, 'prettier') ?? pmBin('prettier'), '--check', target];
+ cmd = pmBin('prettier');
+ args = check ? ['--check', target] : [target, '--write'];
   } else if (has('biome')) {
    cmd = hasNodeModule(cwd, 'biome') ?? 'biome';
-   args = [check ? 'check' : 'format', 'write', target];
+args = check ? ['check', target] : ['format', target];
   } else if (which('ruff')) {
    cmd = 'ruff';
    args = ['format', check ? '--check' : '', target].filter(Boolean);
@@ -208,11 +207,14 @@ export const testTool: Tool = {
   } else if (fs.existsSync(path.join(cwd, 'go.mod'))) {
    cmd = 'go';
    args = ['test', './...'];
-  } else if (hasPkg && (scripts['test'] || which('npx'))) {
-   cmd = 'node';
-   const bin = hasNodeModule(cwd, 'jest') ? 'jest' : hasNodeModule(cwd, 'vitest') ? 'vitest' : 'npx';
-   args = bin === 'npx' ? ['--yes', 'jest'] : [bin];
-   if (filter) args = [...args, '--testPathPattern', filter];
+} else if (hasPkg && scripts['test']) {
+ cmd = 'sh';
+ args = ['-c', `cd ${JSON.stringify(cwd)} && npm test ${filter ? JSON.stringify(filter) : ''}`];
+} else if (hasPkg || which('npx')) {
+ cmd = 'npx';
+ const bin = hasNodeModule(cwd, 'vitest') ? 'vitest' : hasNodeModule(cwd, 'jest') ? 'jest' : 'mocha';
+ args = [bin, 'run'];
+ if (filter) args = [...args, '--grep', filter];
   } else if (which('pytest') || which('python3')) {
    cmd = which('pytest') ? 'pytest' : 'python3';
    args = which('pytest') ? ['-x', '--tb=short'] : ['-m', 'pytest', '-x', '--tb=short'];
@@ -272,9 +274,7 @@ export const httpTool: Tool = {
   if (host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '::1') {
    throw new ToolError('refusing to connect to localhost / private addresses');
   }
-  const ip = await fetch('https://api.ipify.org', { method: 'POST', body: host }).then(() => host).catch(() => host);
-
-  const t0 = Date.now();
+   const t0 = Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res: Response;
