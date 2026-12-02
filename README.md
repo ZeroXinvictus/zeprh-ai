@@ -98,7 +98,7 @@ Aturan deny selalu menang, termasuk di mode `auto`. Mode non-interaktif (`zeprh 
 
 ## Yang bisa dilakukan agen
 
-- Tool (17): `read`, `edit` (pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diff` (bandingkan dua file atau dua state git), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch` (HTML→teks/markdown), `plan` (strategi multi-langkah yang persisten), `skill`, `todo`, `ask`, `task`.
+- Tool (22): `read`, `edit` (pencocokan toleran terhadap indentasi), `write`, `patch` (terapkan unified-diff multi-hunk), `diff` (bandingkan dua file atau dua state git), `diagnostics` (cek sintaks & tipe otomatis: TypeScript/Python/Go/Rust), `bash` (direktori kerja bertahan antar perintah), `job` (proses latar belakang seperti dev server), `grep` (ripgrep bila ada), `glob`, `ls`, `webfetch` (HTML→teks/markdown), `websearch` (Bing/DuckDuckGo), `code_search` (pencarian semantik multi-istilah), `view_image` (inspeksi gambar di workspace), `image_generate` (generate gambar, butuh `IMAGE_GEN_API_KEY`), `notebook` (edit Jupyter .ipynb), `plan` (strategi multi-langkah yang persisten), `skill`, `todo`, `ask`, `task`.
 - Pemanggilan tool yang saling bebas berjalan paralel.
 - `task` menjalankan sub-agen dengan konteks sendiri. Sub-agen `explore` bersifat baca-saja dan beberapa bisa jalan bersamaan.
 - Konteks dikompresi otomatis saat mendekati 80 persen jendela model, atau manual lewat `/compact`.
