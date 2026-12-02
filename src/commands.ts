@@ -220,6 +220,25 @@ export const COMMANDS: Command[] = [
  },
  },
 
+ {
+ name: 'plan',
+ hint: 'show the active implementation plan',
+ async run(app) {
+ const p = app.state.plan;
+ if (!p) return app.ui.notice('no active plan. the agent can create one with the plan tool.', 'info');
+ const lines: string[] = [];
+ const title = p.title ? `plan: ${p.title}` : 'plan';
+ lines.push(c.bold(title));
+ for (const step of p.steps) {
+ const mark = step.status === 'done' ? c.glow('\u2713') : step.status === 'active' ? c.ember('\u25b8') : step.status === 'skipped' ? c.faint('\u2717') : c.faint('\u25cb');
+ lines.push(` ${mark} ${c.bone(step.title)}${step.detail ? c.faint(' ' + step.detail) : ''}`);
+ }
+ const done = p.steps.filter((s2) => s2.status === 'done').length;
+ lines.push('');
+ lines.push(c.faint(`${done}/${p.steps.length} steps complete`));
+ app.ui.lines(lines);
+ },
+ },
 {
     name: 'mcp',
     hint: 'MCP server status',

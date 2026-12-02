@@ -12,11 +12,24 @@ export interface Job {
   code: number | null;
 }
 
+export interface PlanStep {
+id: string;
+title: string;
+status: string;
+detail?: string;
+}
+
+export interface Plan {
+title?: string;
+steps: PlanStep[];
+}
+
 export class RunState {
   readFiles = new Map<string, number>();
   todos: Todo[] = [];
   jobs = new Map<number, Job>();
   undoStack: Array<Map<string, string | null>> = [];
+plan: Plan | null = null;
   private turn: Map<string, string | null> | null = null;
   private jobCounter = 1;
 

@@ -316,6 +316,7 @@ export class App {
         session: this.session.id,
         resumed: this.resumed,
         mcp: this.mcp.length ? this.mcp.map((m) => `${m.name} ${m.status === 'ready' ? m.tools.length + ' tools' : 'offline'}`).join(', ') : '',
+ branch: this.branch,
       }),
     );
     for (const m of this.mcp.filter((x) => x.status === 'failed')) this.ui.notice(`MCP server ${m.name} failed: ${m.error}`, 'warn');
